@@ -67,9 +67,9 @@ const App = () => {
   return (
     <div className='min-h-screen bg-[url("https://images.pexels.com/photos/216690/pexels-photo-216690.jpeg")] bg-cover bg-center bg-fixed overflow-x-hidden'>
       <div className='min-h-screen flex items-center justify-center flex-col gap-10'>
-          <div className='flex h-2/4 w-2/4 bg-transparent backdrop-blur-3xl rounded-2xl p-3 mt-10'>
+          <div className='flex h-2/4 lg:w-2/5 md:w-[70%]  bg-transparent backdrop-blur-3xl rounded-2xl p-3 mt-10'>
           <SearchBar onSearch={handleSearch} />
-        </div>
+          </div>
 
         {loading && (
           <p className='text-white text-xl'>Loading weather</p>
@@ -81,8 +81,8 @@ const App = () => {
         )}
 
         {weather && !loading && (
-          <div className='flex items-center justify-center flex-col gap-5 sm:w-[80%] md:w-[65%] overflow-y-auto scrollbar-hide'>
-            <div className="w-2.5/4 h-2.5/4 backdrop-blur-3xl rounded-xl">
+        <div className='flex items-center justify-center flex-col lg:col-span-2 gap-5 sm:w-[80%] md:w-[75%] overflow-y-auto '>
+            <div className="lg:w-3/5 md:w-full h-2.5/4 backdrop-blur-3xl rounded-xl">
               <Temperature
               data={weather.current}
               location={weather.location}
@@ -91,7 +91,7 @@ const App = () => {
           
             </div>
         
-          <div className="w-full h-2.5/4 bg-transparent backdrop-blur-3xl rounded-xl ">
+          <div className="lg:w-[60%] w-full h-2.5/4 bg-transparent backdrop-blur-3xl rounded-xl ">
           <HourlyForcast
           hourlyData={hourlyData}
           />
@@ -100,10 +100,11 @@ const App = () => {
         </div>
         )}
 
-        <div className='w-[80%] h-auto bg-transparent backdrop-blur-3xl rounded-xl flex items-center justify-center m-5'>
+        <div className='lg:w-[60%]  md:w-[75%] h-auto bg-transparent backdrop-blur-3xl rounded-xl flex items-center justify-center m-5'>
         
           <WeeklyForecast
         forecast={weather?.forecast?.forecastday || []}
+        
         />
        
       </div>

@@ -34,7 +34,7 @@ const SearchBar = ({ onSearch }) => {
                 <button
                     type="submit"
                     onSubmit={handleSubmit}
-                    className="bg-orange-700 text-white px-5 rounded-lg"
+                    className="bg-orange-700 text-white px-5 rounded-lg sm:text-sm p-2 "
                     disabled={!city.trim()}
                 >
                     Search
